@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eaeaea" />
+    <title>jeonyerin-portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top" data-scroll="top">JEONYERIN</a>
+      <nav>
+        <a href="#about" data-scroll="about">ABOUT</a>
+        <a href="#work" data-scroll="work">WORK</a>
+        <a href="#contact" data-scroll="contact">CONTACT</a>
+      </nav>
+    </header>
+
+    <main class="artboard" id="top">
+      <section class="hero" aria-label="Introduction">
+        <h1 class="hero-title"><span>A WAY</span><span>OF MY OWN</span></h1>
+        <p class="hero-kicker">I EXPLORE IDEAS AND SHAPE THEM INTO DESIGN</p>
+        <p class="hero-kicker-ko">다양한 가능성을 탐색하고, 아이디어를 나만의 시각으로 구체화합니다</p>
+        <button class="next-section" type="button" aria-label="Scroll to next section" data-scroll="intro">
+          <img src="./public/assets/next-arrow.png" alt="" width="152" height="152" />
+        </button>
+      </section>
+
+      <section class="intro" id="intro" aria-label="Design approach">
+        <h2><span>Digital</span><span>Designer</span></h2>
+        <p>Always exploring,<br />always creating</p>
+      </section>
+
+      <section class="about" id="about" aria-label="About Jeon Yerin">
+        <img class="portrait" src="./public/assets/profile.png" alt="전예린 프로필 사진" />
+        <p class="about-statement">다양한 가능성을 탐색하고,<br />아이디어를 나만의 시각으로 구체화합니다</p>
+
+        <div class="about-block education">
+          <h3>Education</h3>
+          <p>인천고잔고등학교</p>
+          <p>계원예술대학교 디지털미디어디자인과</p>
+        </div>
+        <div class="about-block certifications">
+          <h3>Certifications</h3>
+          <p>GTQ(그래픽기술자격) 1급 - 포토샵</p>
+          <p>GTQ(그래픽기술자격) 1급 - 일러스트</p>
+          <p>컴퓨터그래픽스운용기능사</p>
+        </div>
+        <div class="about-block identity">
+          <h3>전예린 · JEON YERIN</h3>
+          <p>2006.07.01</p>
+          <p>010-2339-1013</p>
+          <p>jeonyerin2006@naver.com</p>
+        </div>
+        <div class="about-block tools">
+          <h3>Use Tool</h3>
+          <div class="tool-columns">
+            <div><p>Photoshop</p><p>Illustrator</p><p>Chat GPT</p></div>
+            <div><p>Premiere Pro</p><p>After Effects</p><p>Kling AI</p></div>
+            <div><p>Figma</p><p>Blender</p><p>Gemini</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-label="Selected works">
+        <h2>Work</h2>
+        <div class="work-controls" aria-hidden="true">
+          <span class="filter active">All</span><span class="filter">UI/UX</span><span class="filter">Web</span>
+          <span class="view-mode">Grid <i>/ List</i></span>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <footer id="contact">
+        <div class="footer-copy">
+          <h2>DESIGNING IDEAS,CREATING<br />EXPERIENCES.</h2>
+          <p>아이디어를 디자인하고, 새로운 경험을 만들어 갑니다.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Contact</h3>
+          <a class="placeholder-link" data-contact="behance" aria-disabled="true" tabindex="-1">Behance <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+          <a class="placeholder-link" data-contact="resumePdf" aria-disabled="true" tabindex="-1">Download PDF <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+        </div>
+        <button class="scroll-top" type="button" data-scroll="top">Scroll Top <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></button>
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
