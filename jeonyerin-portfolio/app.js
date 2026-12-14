@@ -2,49 +2,76 @@ const projects = [
   {
     id: 'oreum', title: 'oreum', year: 2026,
     description: '71만 쉬었음 청년의 새로운 시작과 사회 복귀를 돕는 앱 서비스 UX 디자인',
-    image: './public/assets/oreum.jpg', category: ['UI/UX'], detailUrl: null,
+    image: './public/assets/oreum.jpg', category: ['UI/UX'], detailUrl: './oreum.html',
   },
   {
     id: 'drawing-gangwon', title: 'DRAWING GANGWON', year: 2026,
     description: '강원도 관광 홍보를 위한 디지털 콘텐츠 디자인',
-    image: './public/assets/DRAWING GANGWON.jpg', category: ['WEB'], detailUrl: null,
+    image: './public/assets/DRAWING GANGWON.jpg', category: ['WEB'], detailUrl: './drawing-gangwon.html',
   },
   {
     id: 'cue-smart-kitchen', title: 'CUE', year: 2026,
     description: '조리 과정에 필요한 정보를 각 가전제품과 연결해 제공하는 스마트 키친 GUI 디자인',
-    image: './public/assets/CUE SMART KITCHEN.jpg', category: ['UI/UX'], detailUrl: null,
+    image: './public/assets/CUE SMART KITCHEN.jpg', category: ['UI/UX'], detailUrl: './cue.html',
   },
   {
     id: 'get-lucky', title: 'GET LUCKY', year: 2026,
     description: '유다빈밴드의 싱글 앨범 [GET LUCKY!]를 기반으로 일상 속 작은 행복과 행운을 발견하는 브랜드 캠페인 디자인.',
-    image: './public/assets/GET LUCKY.jpg', category: ['WEB'], detailUrl: null,
+    image: './public/assets/GET LUCKY.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
   },
   {
     id: 'the-power-of-real-images', title: 'THE POWER OF REAL IMAGES', year: 2026,
     description: '디지털 환경 속에서 소비되는 얼굴과 이미지, 자신이 보고 싶은 모습만을 바라보는 현대인의 시선을 실사 이미지와 타이포그래피로 표현한 포스터 디자인',
-    image: './public/assets/THE POWER OF REAL IMAGES.jpg', category: ['WEB'], detailUrl: null,
+    image: './public/assets/THE POWER OF REAL IMAGES.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
   },
   {
     id: 'shape-and-colorful-combination', title: '형태와 컬러풀 배색', year: 2026,
     description: '형태와 컬러풀 배색의 조형 원리를 탐구하고, 점·선·면의 변화와 다채로운 색채를 활용해 형태의 생성과 확장 과정을 표현한 타이포그래피 디자인',
-    image: './public/assets/형태와 컬러풀 배색.jpg', category: ['WEB'], detailUrl: null,
-  },
-  {
-    id: 'enneagram-planet', title: 'ENNEAGRAM PLANET', year: 2025,
-    description: '애니어그램 성격 유형을 9개의 행성 캐릭터로 재해석한 웹 디자인',
-    image: './public/assets/ENNEAGRAM PLANET.jpg', category: ['WEB'], detailUrl: null,
+    image: './public/assets/형태와 컬러풀 배색.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
   },
 ];
 
-// Add the future contact destinations here when they are ready.
 const contactLinks = { behance: '', resumePdfPath: '' };
-
+const RETURN_KEY = 'portfolio:return-location';
+const WORK_ANCHOR_KEY = 'portfolio:work-anchor';
+const TRANSITION_MS = 550;
 const grid = document.querySelector('#project-grid');
 const work = document.querySelector('#work');
 const footer = document.querySelector('#contact');
 const artboard = document.querySelector('.artboard');
-const workFooterGap = 250;
-const artboardBottomSpace = 50;
+const filters = [...document.querySelectorAll('[data-filter]')];
+const initialNavigation = performance.getEntriesByType('navigation')[0]?.type;
+history.scrollRestoration = 'manual';
+let navigationPending = false;
+let restoredAtBoot = false;
+
+function revealAfterFonts() {
+  Promise.resolve(document.fonts?.ready).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('page-entering')));
+  });
+}
+
+function readReturnState() {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+    return value && Date.now() - value.createdAt < 30 * 60 * 1000 ? value : null;
+  } catch { return null; }
+}
+
+function readWorkAnchor() {
+  try {
+    const anchor = JSON.parse(sessionStorage.getItem(WORK_ANCHOR_KEY) || 'null');
+    return Number.isFinite(anchor?.scrollY) ? anchor : null;
+  } catch { return null; }
+}
+
+function restoreScrollImmediately(scrollY) {
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo(0, scrollY);
+  root.style.scrollBehavior = previousBehavior;
+}
 
 function updateWorkLayout() {
   if (window.innerWidth <= 767) {
@@ -54,16 +81,34 @@ function updateWorkLayout() {
     document.body.style.minHeight = '';
     return;
   }
-
-  // Keep the Figma spacing from the final project card to the footer.
   const workHeight = grid.offsetTop + grid.offsetHeight;
   work.style.height = `${workHeight}px`;
-  footer.style.top = `${work.offsetTop + workHeight + workFooterGap}px`;
-
-  const designHeight = footer.offsetTop + footer.offsetHeight + artboardBottomSpace;
+  footer.style.top = `${work.offsetTop + workHeight + 250}px`;
+  const designHeight = footer.offsetTop + footer.offsetHeight + 50;
   artboard.style.height = `${designHeight}px`;
   const scale = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--design-scale')) || 1;
   document.body.style.minHeight = `${designHeight * scale}px`;
+}
+
+function applyFilter(category, updateLayout = true) {
+  const selected = filters.find((filter) => filter.dataset.filter === category) || filters[0];
+  filters.forEach((filter) => {
+    const active = filter === selected;
+    filter.classList.toggle('active', active);
+    filter.setAttribute('aria-pressed', String(active));
+  });
+  grid.querySelectorAll('.project').forEach((card) => {
+    const categories = card.dataset.categories.split(',');
+    card.hidden = selected.dataset.filter !== 'ALL' && !categories.includes(selected.dataset.filter);
+  });
+  if (updateLayout) updateWorkLayout();
+}
+
+function beginFadeOut(destination) {
+  if (navigationPending) return;
+  navigationPending = true;
+  document.body.classList.add('page-exiting');
+  window.setTimeout(() => window.location.assign(destination), TRANSITION_MS);
 }
 
 for (const project of projects) {
@@ -71,31 +116,74 @@ for (const project of projects) {
   card.className = 'project';
   card.dataset.projectId = project.id;
   card.dataset.categories = project.category.join(',');
-  card.innerHTML = `
-    <img class="project-image" src="${project.image}" alt="${project.title} project thumbnail" width="900" height="506" />
-    <h3>${project.title}, ${project.year}</h3>
-    <p>${project.description}</p>
-  `;
+  const image = `<img class="project-image" src="${project.image}" alt="${project.title} project thumbnail" width="900" height="506" />`;
+  const imageContent = project.comingSoon
+    ? `<div class="project-image-wrap coming-soon-image">${image}<span aria-hidden="true">Coming soon</span></div>`
+    : `<div class="project-image-wrap">${image}</div>`;
+  const cardContent = `${imageContent}<h3>${project.title}, ${project.year}</h3><p>${project.description}</p>`;
+  card.innerHTML = project.detailUrl
+    ? `<a class="project-anchor" href="${project.detailUrl}" aria-label="${project.title} 프로젝트 쇼잉 페이지 열기">${cardContent}</a>`
+    : cardContent;
   grid.append(card);
 }
 
-const filters = [...document.querySelectorAll('[data-filter]')];
-filters.forEach((filter) => {
-  filter.addEventListener('click', () => {
-    const selectedCategory = filter.dataset.filter;
-    filters.forEach((item) => {
-      const selected = item === filter;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
+filters.forEach((filter) => filter.addEventListener('click', () => applyFilter(filter.dataset.filter)));
+applyFilter('ALL', false);
 
-    grid.querySelectorAll('.project').forEach((card) => {
-      const categories = card.dataset.categories.split(',');
-      card.hidden = selectedCategory !== 'ALL' && !categories.includes(selectedCategory);
-    });
-    updateWorkLayout();
-  });
+// A reloaded history entry is kept invisible by the early head bootstrap until its
+// content has been laid out and its saved position can be restored synchronously.
+const bootReturnState = window.__portfolioRestoreState;
+if (bootReturnState && initialNavigation === 'back_forward') {
+  applyFilter(bootReturnState.category || 'ALL', false);
+  updateDesignScale();
+  restoreScrollImmediately(bootReturnState.scrollY);
+  sessionStorage.removeItem(RETURN_KEY);
+  document.documentElement.classList.remove('restore-main-position');
+  document.body.classList.remove('page-exiting');
+  document.body.classList.add('page-entering');
+  restoredAtBoot = true;
+  revealAfterFonts();
+}
+
+// Restore BFCache entries before showing them again. The position is set in the
+// pageshow task, before a frame can paint the page at the top.
+window.addEventListener('pageshow', (event) => {
+  const state = readReturnState();
+  if (event.persisted && state && state.sourcePath === window.location.pathname) {
+    applyFilter(state.category || 'ALL', false);
+    updateDesignScale();
+    restoreScrollImmediately(state.scrollY);
+    sessionStorage.removeItem(RETURN_KEY);
+    document.body.classList.remove('page-exiting');
+    document.body.classList.add('page-entering');
+    revealAfterFonts();
+    return;
+  }
+  if (restoredAtBoot) return;
+  if (!state || initialNavigation !== 'back_forward') {
+    if (state && initialNavigation !== 'back_forward') sessionStorage.removeItem(RETURN_KEY);
+    document.body.classList.add('page-entering');
+    revealAfterFonts();
+    return;
+  }
 });
+
+for (const anchor of document.querySelectorAll('.project-anchor')) {
+  anchor.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (navigationPending) return;
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({
+      scrollY: readWorkAnchor()?.scrollY ?? window.scrollY,
+      category: filters.find((filter) => filter.classList.contains('active'))?.dataset.filter || 'ALL',
+      target: new URL(anchor.href).pathname,
+      sourcePath: window.location.pathname,
+      visitId: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      createdAt: Date.now(),
+    }));
+    beginFadeOut(anchor.href);
+  });
+}
 
 document.querySelectorAll('[data-scroll]').forEach((control) => {
   control.addEventListener('click', (event) => {
@@ -106,21 +194,20 @@ document.querySelectorAll('[data-scroll]').forEach((control) => {
     const targetTop = target.getBoundingClientRect().top + window.scrollY;
     const isMobile = window.innerWidth <= 767;
     let visibleTop = isMobile ? 64 : 90 * scale;
-
     if (target.id === 'intro') {
-      visibleTop = isMobile
-        ? 64
-        : Math.max(90 * scale, (window.innerHeight - target.getBoundingClientRect().height) / 2);
+      visibleTop = isMobile ? 64 : Math.max(90 * scale, (window.innerHeight - target.getBoundingClientRect().height) / 2);
     } else if (target.id === 'about' && !isMobile) {
       const portraitHeight = target.querySelector('.portrait')?.getBoundingClientRect().height ?? 550 * scale;
       visibleTop = Math.max(90 * scale, window.innerHeight / 2 - portraitHeight / 2 + 25 * scale);
     }
-
-    window.scrollTo({ top: Math.max(0, targetTop - visibleTop), behavior: 'smooth' });
+    const destination = Math.max(0, targetTop - visibleTop);
+    if (target.id === 'work') {
+      sessionStorage.setItem(WORK_ANCHOR_KEY, JSON.stringify({ scrollY: destination }));
+    }
+    window.scrollTo({ top: destination, behavior: 'smooth' });
   });
 });
 
-// These remain visually present as in the design, without invented destinations.
 document.querySelector('[data-contact="behance"]')?.setAttribute('data-ready', String(Boolean(contactLinks.behance)));
 document.querySelector('[data-contact="resumePdf"]')?.setAttribute('data-ready', String(Boolean(contactLinks.resumePdfPath)));
 
@@ -131,4 +218,3 @@ function updateDesignScale() {
 }
 updateDesignScale();
 window.addEventListener('resize', updateDesignScale, { passive: true });
-

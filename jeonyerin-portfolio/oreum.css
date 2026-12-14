@@ -1,0 +1,63 @@
+@font-face{font-family:SUIT;src:url('./public/assets/fonts/SUIT/SUIT-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:SUIT;src:url('./public/assets/fonts/SUIT/SUIT-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:SUIT;src:url('./public/assets/fonts/SUIT/SUIT-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('./public/assets/fonts/ClashGrotesk/ClashGrotesk-Medium.woff2') format('woff2');font-weight:500 700;font-display:swap}
+@font-face{font-family:Pretendard;src:url('./public/assets/fonts/Pretendard/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:NanumSquareRound;src:url('./public/assets/fonts/NanumSquareRound/NanumSquareRoundOTFB.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:NanumSquareRound;src:url('./public/assets/fonts/NanumSquareRound/NanumSquareRoundOTFEB.otf') format('opentype');font-weight:800;font-display:swap}
+:root{--oreum-scale:1;--orange:#ff6a00;--oreum-control-color:#000;--oreum-arrow-filter:none}
+*{box-sizing:border-box}
+html{background:#fff;scroll-behavior:smooth}
+body{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:#000;font-family:SUIT,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.oreum-page{--grid-margin:50px;--grid-gutter:20px;--grid-columns:12;--grid-column:133.333px;--grid-step:153.333px;--grid-span-6:900px;--grid-start-2:203.333px;--grid-start-7:970px;--grid-start-8:1123.333px;--grid-start-9:1276.667px;--grid-start-11:1583.333px;position:absolute;inset:0 auto auto 0;width:1920px;height:8038px;overflow:hidden;background:#fff;z-index:0;transform:scale(var(--oreum-scale));transform-origin:top left}
+.oreum-bar{position:fixed;inset:0 auto auto 0;width:100vw;height:var(--oreum-bar-height,90px);background:#fff;z-index:2147483647}
+.bar-design{position:absolute;inset:0 auto auto 0;width:1920px;height:90px;transform:scale(var(--oreum-scale));transform-origin:top left}
+.back-link{position:absolute;left:50px;top:30px;width:87px;height:30px;color:var(--oreum-control-color);text-decoration:none;font:400 20px/30px SUIT,sans-serif}
+.back-arrow{position:absolute;left:0;top:9px;display:block;max-width:none;transform:scaleX(-1);filter:var(--oreum-arrow-filter)}
+.back-link span{position:absolute;left:43px;top:0;white-space:nowrap}
+.oreum-intro{position:absolute;inset:0 0 auto;height:965px}
+.oreum-intro h1{position:absolute;left:var(--grid-margin);top:390px;margin:0;font:600 60px/1 SUIT,sans-serif}
+.graduation-note{position:absolute;left:229px;top:428px;margin:0;color:#000b;font:400 16px/30px SUIT,sans-serif;white-space:nowrap}
+.project-summary{position:absolute;left:var(--grid-margin);top:495px;width:var(--grid-span-6);margin:0;font:400 20px/30px SUIT,sans-serif}
+.project-meta{position:absolute;top:495px;font:400 20px/30px SUIT,sans-serif;white-space:nowrap}
+.project-meta h2{margin:0 0 20px;font:700 24px/30px SUIT,sans-serif}
+.project-meta p{margin:0}
+.project-meta.type{left:var(--grid-start-9)}
+.project-meta.discipline{left:var(--grid-start-11)}
+.project-link{position:absolute;left:var(--grid-margin);top:600px;width:155px;height:32px;border:1px solid var(--oreum-control-color);border-radius:50px;color:var(--oreum-control-color);text-decoration:none;font:400 16px/30px SUIT,sans-serif}
+.project-link span{position:absolute;left:10px;top:0;width:112px;height:30px;text-align:center;white-space:nowrap}
+.external-arrow{position:absolute;left:132px;top:9.5px;display:block;max-width:none;filter:var(--oreum-arrow-filter)}
+.hero-mockup{position:absolute;left:0;top:965px;display:block;width:1920px;height:1080px;object-fit:cover;border-radius:0}
+.visual-identity,.character-overview,.character-evolution{position:absolute;left:0;width:1920px}
+.visual-identity{top:2245px;height:2280px}
+.visual-identity h2,.character-overview h2,.character-evolution h2{position:absolute;margin:0;color:#000;font:700 20px/1.2 Pretendard,sans-serif;letter-spacing:0;text-transform:uppercase}
+.visual-identity h2{left:974px;top:0}
+.visual-identity p,.character-overview p,.character-evolution p{position:absolute;margin:0;color:#000;font:400 20px/30px Pretendard,sans-serif;letter-spacing:0}
+.visual-identity p{left:974px;top:54px;width:896px}
+.composite{position:absolute;display:block;object-fit:contain;max-width:none;border:0;border-radius:0;overflow:visible}
+.visual-one{left:52px;top:374px;width:1817px;height:820px}
+.visual-two{left:52px;top:1214px;width:1817px;height:541px}
+.visual-three{left:50px;top:1775px;width:1820px;height:528px}
+.character-overview{top:4748px;height:1933px}
+.character-overview h2{left:970px;top:0}
+.character-overview p{left:970px;top:54px;width:900px}
+.character-text{position:absolute;left:274px;top:259px;display:block;width:381px;height:75px;object-fit:contain;border:0;border-radius:0}
+.character-art{left:50px;top:344px;width:1820px;height:1389px}
+.character-evolution{top:6681px;height:1041px}
+.character-evolution h2{left:970px;top:0;text-transform:none}
+.character-evolution p{left:970px;top:54px;width:900px}
+.evolution-art{left:0;top:314px;width:1920px;height:477px}
+.oreum-footer{position:absolute;left:0;top:7722px;width:1920px;height:316px;background:var(--orange);color:#fff}
+.footer-subtitle{position:absolute;left:50px;top:50px;margin:0;font:500 24px/32px Pretendard,sans-serif;letter-spacing:-.48px}
+.footer-logo{position:absolute;left:50px;top:87px;width:244px;height:58px;margin:0;font:700 48px/1 'Syncopate','Clash Grotesk',sans-serif;letter-spacing:-1.92px}
+.copyright{position:absolute;left:50px;top:233px;margin:0;font:400 20px/30px Pretendard,sans-serif;letter-spacing:-.4px}
+.back-to-top{position:absolute;right:50px;bottom:50px;width:133px;height:30px;color:#fff;text-decoration:none;font:400 20px/30px SUIT,sans-serif}
+.back-to-top span{position:absolute;left:0;top:0;width:99px;height:30px;white-space:nowrap}
+.footer-arrow{position:absolute;left:120px;top:9px;display:block;max-width:none;filter:brightness(0) invert(1)}
+@media(max-width:767px){.oreum-page{transform:scale(var(--oreum-scale));transform-origin:top left}}
+
+
+.oreum-page,.oreum-bar{opacity:1;translate:0 0;transition:opacity .55s ease,translate .55s ease}
+body.page-entering .oreum-page,body.page-entering .oreum-bar{opacity:0;translate:0 8px}
+body.page-exiting .oreum-page,body.page-exiting .oreum-bar{opacity:0;translate:0 -8px;pointer-events:none}
+
