@@ -133,7 +133,7 @@ function applyFilter(category, updateLayout = true) {
     filterAnimationFrame = window.requestAnimationFrame(() => {
       if (transitionId === filterTransitionId) grid.classList.remove('filter-transition-in');
     });
-  }, 175);
+  }, 200);
 }
 
 function beginFadeOut(destination) {
@@ -181,11 +181,16 @@ if (bootReturnState && initialNavigation === 'back_forward') {
 // pageshow task, before a frame can paint the page at the top.
 window.addEventListener('pageshow', (event) => {
   const state = readReturnState();
-  if (event.persisted && state && state.sourcePath === window.location.pathname) {
-    applyFilter(state.category || 'ALL', false);
-    updateDesignScale();
-    restoreScrollImmediately(state.scrollY);
-    sessionStorage.removeItem(RETURN_KEY);
+  if (event.persisted) {
+    // BFCache keeps the old JS context alive. Clear the outbound navigation
+    // guard as well as its visual state before restoring the page for clicks.
+    navigationPending = false;
+    if (state && state.sourcePath === window.location.pathname) {
+      applyFilter(state.category || 'ALL', false);
+      updateDesignScale();
+      restoreScrollImmediately(state.scrollY);
+      sessionStorage.removeItem(RETURN_KEY);
+    }
     document.body.classList.remove('page-exiting');
     document.body.classList.add('page-entering');
     revealAfterFonts();
@@ -250,3 +255,4 @@ function updateDesignScale() {
 }
 updateDesignScale();
 window.addEventListener('resize', updateDesignScale, { passive: true });
+
