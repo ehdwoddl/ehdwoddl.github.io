@@ -142,14 +142,14 @@ body {
 .about-block { position: absolute; font-size: 20px; line-height: 30px; white-space: nowrap; }
 .about-block h3 { margin: 0 0 20px; font-size: 24px; line-height: 30px; font-weight: 700; }
 .about-block p { margin: 0; font-weight: 400; }
-.education { left: 970px; top: 220px; }
 .certifications { left: 1430px; top: 220px; }
-.identity { left: 970px; top: 410px; }
+.identity { left: 970px; top: 220px; }
 .identity h3 { margin-bottom: 20px; }
-.tools { left: 1430px; top: 410px; }
+.tools { left: 970px; top: 410px; }
 .tools h3 { margin-bottom: 20px; }
-.tool-columns { display: grid; grid-template-columns: 143px 163px auto; }
+.tool-columns { display: grid; grid-template-columns: 133px 154px auto; }
 .tool-columns p { line-height: 30px; }
+.awards { left: 1430px; top: 410px; }
 
 .work { top: 3340px; height: 2760px; }
 .work > h2 {
@@ -159,7 +159,8 @@ body {
 .work-controls { position: absolute; inset: 191px 0 auto 0; height: 50px; font-size: 20px; line-height: 30px; }
 .filter {
   position: absolute; top: 0; display: inline-flex; height: 40px; align-items: center; justify-content: center;
-  padding: 4px 20px; border: 1px solid var(--ink); border-radius: 40px; font-weight: 700;
+  padding: 4px 20px; border: 1px solid var(--ink); border-radius: 40px; font: inherit; font-weight: 700;
+  color: var(--ink); background: transparent; cursor: pointer;
 }
 .filter:nth-child(1) { left: 50px; }
 .filter:nth-child(2) { left: 145px; }
@@ -189,13 +190,16 @@ body {
 footer {
   top: 6345px;
   left: 50px;
-  width: 1815px;
+  width: 1820px;
   height: 187px;
 }
 .footer-copy h2 { position: absolute; left: 0; top: 0; width: 900px; margin: 0; font-size: 50px; line-height: 1.3; font-weight: 700; }
 .footer-copy p { position: absolute; left: 0; top: 155px; margin: 0; font-size: 25px; line-height: 32px; white-space: nowrap; }
-.footer-links { position: absolute; left: 1380px; top: 77px; width: 166px; font-size: 20px; line-height: 30px; }
+.footer-links { position: absolute; left: 1073px; top: 67px; width: 517px; font-size: 20px; line-height: 30px; }
 .footer-links h3 { margin: 0 0 20px; font-size: 24px; line-height: 30px; }
+.footer-contact-details { position: absolute; top: 60px; left: 1px; }
+.footer-contact-details p { margin: 0; white-space: nowrap; }
+.footer-destinations { position: absolute; top: 60px; left: 307px; }
 .footer-links a { display: block; color: inherit; text-decoration: none; white-space: nowrap; }
 .placeholder-link { cursor: default; }
 .external-mark { display: inline-block; width: 13px; height: 13px; margin-left: 26px; vertical-align: middle; }
@@ -203,7 +207,7 @@ footer {
   position: absolute; right: 0; bottom: 0; border: 0; padding: 0; color: inherit; background: transparent;
   font: 400 20px/30px SUIT, sans-serif; cursor: pointer; white-space: nowrap;
 }
-.scroll-top .external-mark { margin-left: 26px; }
+.scroll-top .external-mark { margin-left: 17px; }
 
 @media (max-width: 767px) {
   :root { --design-scale: 1; }
@@ -228,7 +232,7 @@ footer {
   .about-statement { position: static; grid-column: 1 / -1; font-size: 19px; white-space: normal; }
   .about-block { position: static; font-size: 13px; line-height: 20px; white-space: normal; }
   .about-block h3 { margin-bottom: 8px; font-size: 15px; line-height: 20px; }
-  .identity, .tools { grid-column: span 1; }
+  .identity, .tools, .awards { grid-column: span 1; }
   .tool-columns { grid-template-columns: 1fr; gap: 0; }
   .work { padding: 16px 16px 90px; }
   .work > h2 { position: static; font-size: 48px; }
@@ -246,5 +250,8 @@ footer {
   .footer-copy p { margin-top: 10px; font-size: 13px; line-height: 20px; white-space: normal; }
   .footer-links { width: auto; font-size: 13px; line-height: 23px; }
   .footer-links h3 { margin-bottom: 5px; font-size: 15px; }
+  .footer-contact-details, .footer-destinations { position: static; }
+  .footer-destinations { margin-top: 12px; }
   .scroll-top { justify-self: end; align-self: end; font-size: 13px; }
 }
+
