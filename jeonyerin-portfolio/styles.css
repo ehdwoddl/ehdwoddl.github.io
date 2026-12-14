@@ -176,6 +176,9 @@ body {
   column-gap: 20px;
   row-gap: 50px;
 }
+.project-grid { opacity: 1; transform: translateY(0); transition: opacity .175s ease, transform .175s ease; }
+.project-grid.filter-transition-out { opacity: 0; }
+.project-grid.filter-transition-in { opacity: 0; transform: translateY(6px); }
 .project { width: 900px; min-height: 581px; }
 .project:nth-child(1), .project:nth-child(2) { margin-bottom: 0; }
 .project:nth-child(3), .project:nth-child(4) { margin-top: 0; }

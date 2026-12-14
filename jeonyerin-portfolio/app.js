@@ -44,6 +44,9 @@ const initialNavigation = performance.getEntriesByType('navigation')[0]?.type;
 history.scrollRestoration = 'manual';
 let navigationPending = false;
 let restoredAtBoot = false;
+let filterTransitionTimer = null;
+let filterAnimationFrame = 0;
+let filterTransitionId = 0;
 
 function revealAfterFonts() {
   Promise.resolve(document.fonts?.ready).then(() => {
@@ -92,16 +95,45 @@ function updateWorkLayout() {
 
 function applyFilter(category, updateLayout = true) {
   const selected = filters.find((filter) => filter.dataset.filter === category) || filters[0];
+  const activeFilter = filters.find((filter) => filter.classList.contains('active'));
+  if (updateLayout && selected === activeFilter) return;
   filters.forEach((filter) => {
     const active = filter === selected;
     filter.classList.toggle('active', active);
     filter.setAttribute('aria-pressed', String(active));
   });
-  grid.querySelectorAll('.project').forEach((card) => {
-    const categories = card.dataset.categories.split(',');
-    card.hidden = selected.dataset.filter !== 'ALL' && !categories.includes(selected.dataset.filter);
-  });
-  if (updateLayout) updateWorkLayout();
+  const updateVisibleCards = () => {
+    grid.querySelectorAll('.project').forEach((card) => {
+      const categories = card.dataset.categories.split(',');
+      card.hidden = selected.dataset.filter !== 'ALL' && !categories.includes(selected.dataset.filter);
+    });
+  };
+  if (!updateLayout) {
+    updateVisibleCards();
+    return;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    updateVisibleCards();
+    updateWorkLayout();
+    return;
+  }
+
+  const transitionId = ++filterTransitionId;
+  window.clearTimeout(filterTransitionTimer);
+  window.cancelAnimationFrame(filterAnimationFrame);
+  grid.classList.remove('filter-transition-in');
+  grid.classList.add('filter-transition-out');
+  filterTransitionTimer = window.setTimeout(() => {
+    if (transitionId !== filterTransitionId) return;
+    updateVisibleCards();
+    updateWorkLayout();
+    grid.classList.remove('filter-transition-out');
+    grid.classList.add('filter-transition-in');
+    void grid.offsetWidth;
+    filterAnimationFrame = window.requestAnimationFrame(() => {
+      if (transitionId === filterTransitionId) grid.classList.remove('filter-transition-in');
+    });
+  }, 175);
 }
 
 function beginFadeOut(destination) {
