@@ -36,11 +36,6 @@
         <img class="portrait" src="./public/assets/profile.png" alt="전예린 프로필 사진" />
         <p class="about-statement">다양한 가능성을 탐색하고,<br />아이디어를 나만의 시각으로 구체화합니다</p>
 
-        <div class="about-block education">
-          <h3>Education</h3>
-          <p>인천고잔고등학교</p>
-          <p>계원예술대학교 디지털미디어디자인과</p>
-        </div>
         <div class="about-block certifications">
           <h3>Certifications</h3>
           <p>GTQ(그래픽기술자격) 1급 - 포토샵</p>
@@ -50,23 +45,30 @@
         <div class="about-block identity">
           <h3>전예린 · JEON YERIN</h3>
           <p>2006.07.01</p>
-          <p>010-2339-1013</p>
-          <p>jeonyerin2006@naver.com</p>
+          <p>계원예술대학교 디지털미디어디자인과</p>
         </div>
         <div class="about-block tools">
-          <h3>Use Tool</h3>
+          <h3>Tool</h3>
           <div class="tool-columns">
             <div><p>Photoshop</p><p>Illustrator</p><p>Chat GPT</p></div>
             <div><p>Premiere Pro</p><p>After Effects</p><p>Kling AI</p></div>
             <div><p>Figma</p><p>Blender</p><p>Gemini</p></div>
           </div>
         </div>
+        <div class="about-block awards">
+          <h3>Awards</h3>
+          <p>2025, 2026 학과 연합 PT · 교과 우수작 3회 선정</p>
+          <p>2026 졸업작품심사 · 학과 우수작</p>
+          <p>2026 제11회 달란트 창업경진대회 · 달란트상</p>
+        </div>
       </section>
 
       <section class="work" id="work" aria-label="Selected works">
         <h2>Work</h2>
-        <div class="work-controls" aria-hidden="true">
-          <span class="filter active">All</span><span class="filter">UI/UX</span><span class="filter">Web</span>
+        <div class="work-controls" aria-label="Filter projects by category">
+          <button class="filter active" type="button" data-filter="ALL" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="UI/UX" aria-pressed="false">UI/UX</button>
+          <button class="filter" type="button" data-filter="WEB" aria-pressed="false">Web</button>
           <span class="view-mode">Grid <i>/ List</i></span>
         </div>
         <div class="project-grid" id="project-grid"></div>
@@ -79,12 +81,19 @@
         </div>
         <div class="footer-links">
           <h3>Contact</h3>
-          <a class="placeholder-link" data-contact="behance" aria-disabled="true" tabindex="-1">Behance <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
-          <a class="placeholder-link" data-contact="resumePdf" aria-disabled="true" tabindex="-1">Download PDF <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+          <div class="footer-contact-details">
+            <p>010-2339-1013</p>
+            <p>jeonyerin2006@naver.com</p>
+          </div>
+          <div class="footer-destinations">
+            <a class="placeholder-link" data-contact="behance" aria-disabled="true" tabindex="-1">Behance <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+            <a class="placeholder-link" data-contact="resumePdf" aria-disabled="true" tabindex="-1">이력서 및 자기소개서 <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+          </div>
         </div>
-        <button class="scroll-top" type="button" data-scroll="top">Scroll Top <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></button>
+        <button class="scroll-top" type="button" data-scroll="top">Back to top <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></button>
       </footer>
     </main>
     <script src="./app.js"></script>
   </body>
 </html>
+
