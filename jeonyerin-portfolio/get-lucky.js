@@ -1,11 +1,4 @@
 (() => {
-  const logoToggle = document.querySelector('.lucky-logo-toggle');
-  logoToggle?.addEventListener('click', () => {
-    const showingSecond = logoToggle.getAttribute('aria-pressed') === 'true';
-    logoToggle.setAttribute('aria-pressed', String(!showingSecond));
-    logoToggle.classList.toggle('is-logo-two', !showingSecond);
-  });
-
   const frame = document.querySelector('.lucky-feed-frame');
   const track = document.querySelector('.lucky-feed-track');
   if (frame && track) {
