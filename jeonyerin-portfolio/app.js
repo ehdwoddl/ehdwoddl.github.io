@@ -133,7 +133,7 @@ function applyFilter(category, updateLayout = true) {
     filterAnimationFrame = window.requestAnimationFrame(() => {
       if (transitionId === filterTransitionId) grid.classList.remove('filter-transition-in');
     });
-  }, 200);
+  }, 250);
 }
 
 function beginFadeOut(destination) {
@@ -255,4 +255,3 @@ function updateDesignScale() {
 }
 updateDesignScale();
 window.addEventListener('resize', updateDesignScale, { passive: true });
-

@@ -32,6 +32,21 @@ fitOreumPage();
 window.addEventListener('resize', fitOreumPage, { passive: true });
 revealAfterFonts();
 
+const character = document.querySelector('.character-art[role="button"]');
+const characterText = document.querySelector('.character-text');
+function toggleCharacterMessage() {
+  const isVisible = character?.getAttribute('aria-expanded') === 'true';
+  character?.setAttribute('aria-expanded', String(!isVisible));
+  characterText?.classList.toggle('is-visible', !isVisible);
+  characterText?.setAttribute('aria-hidden', String(isVisible));
+}
+character?.addEventListener('click', toggleCharacterMessage);
+character?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  toggleCharacterMessage();
+});
+
 document.querySelector('.back-link')?.addEventListener('click', (event) => {
   event.preventDefault();
   const link = event.currentTarget;

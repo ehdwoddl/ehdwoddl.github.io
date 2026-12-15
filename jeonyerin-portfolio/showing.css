@@ -90,6 +90,9 @@ body{margin:0;min-width:320px;overflow-x:hidden;background:var(--showing-bar);co
 body.page-entering .showing-page,body.page-entering .showing-bar{opacity:0;translate:0 8px}
 body.page-exiting .showing-page,body.page-exiting .showing-bar{opacity:0;translate:0 -8px;pointer-events:none}
 
+.scroll-reveal{opacity:0;transform:translateY(25px);transition:opacity 750ms cubic-bezier(.4,0,.2,1) var(--reveal-delay,0ms),transform 750ms cubic-bezier(.4,0,.2,1) var(--reveal-delay,0ms);will-change:opacity,transform}
+.scroll-reveal.scroll-revealed{opacity:1;transform:translateY(0)}
+
 
 
 
