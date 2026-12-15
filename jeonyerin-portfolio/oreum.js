@@ -19,7 +19,7 @@ function fitOreumPage() {
   const scale = Math.min(1, window.innerWidth / 1920);
   document.documentElement.style.setProperty('--oreum-scale', String(scale));
   document.documentElement.style.setProperty('--oreum-bar-height', `${90 * scale}px`);
-  document.body.style.minHeight = `${8038 * scale}px`;
+  document.body.style.minHeight = `${10206 * scale}px`;
 }
 
 function revealAfterFonts() {

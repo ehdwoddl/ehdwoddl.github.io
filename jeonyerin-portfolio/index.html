@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#eaeaea" />
     <title>jeonyerin-portfolio</title>
+    <link rel="icon" type="image/png" href="./public/assets/Favicon.png" />
     <script>
       (() => {
         try {
@@ -94,12 +95,13 @@
         <div class="footer-links">
           <h3>Contact</h3>
           <div class="footer-contact-details">
-            <p>010-2339-1013</p>
-            <p>jeonyerin2006@naver.com</p>
+            <p><button class="copy-contact" type="button" data-copy="010-2339-1013" aria-label="전화번호 복사">010-2339-1013</button></p>
+            <p><button class="copy-contact" type="button" data-copy="jeonyerin2006@naver.com" aria-label="이메일 주소 복사">jeonyerin2006@naver.com</button></p>
           </div>
+          <span class="contact-copy-feedback" role="status" aria-live="polite"></span>
           <div class="footer-destinations">
-            <a class="placeholder-link" data-contact="behance" aria-disabled="true" tabindex="-1">Behance <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
-            <a class="placeholder-link" data-contact="resumePdf" aria-disabled="true" tabindex="-1">이력서 및 자기소개서 <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+            <a data-contact="behance" href="https://www.behance.net/0b4bb32b" target="_blank" rel="noopener noreferrer">Behance <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
+            <a data-contact="resumePdf" href="./public/assets/전예린%20이력서%20및%20자기소개서.pdf" target="_blank" rel="noopener noreferrer">이력서 및 자기소개서 <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></a>
           </div>
         </div>
         <button class="scroll-top" type="button" data-scroll="top">Back to top <img class="external-mark" src="./public/assets/external-link.png" alt="" width="13" height="13" /></button>

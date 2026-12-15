@@ -1,0 +1,105 @@
+/* New project pages share the existing 1920px portfolio canvas and grid. */
+.lucky-page,.visual-page{color:#000;background:#fff}
+.lucky-page{height:14807px}
+.visual-page{height:10765px}
+.lucky-bar,.visual-bar{background:rgb(255 255 255 / 94%);backdrop-filter:blur(2.5px)}
+.lucky-bar .showing-back,.visual-bar .showing-back{color:#000}
+.lucky-bar .showing-back img,.visual-bar .showing-back img{filter:none}
+.lucky-intro,.visual-intro{color:#000}
+.lucky-intro h1,.visual-intro h1{font:600 60px/75px SUIT,sans-serif}
+.lucky-intro .showing-summary{width:900px}
+.lucky-page .showing-meta,.visual-page .showing-meta{color:#000}
+.lucky-page img,.lucky-page video,.visual-page img{border-radius:0}
+.lucky-mockup,.lucky-ydbb,.lucky-about-band,.lucky-logo-section>img,.lucky-typo-section>img,.lucky-application{position:absolute;display:block;object-fit:contain;max-width:none}
+.lucky-mockup{left:0;top:995px;width:1920px;height:1080px}
+.lucky-overview,.lucky-campaign,.lucky-values,.lucky-logo-section,.lucky-typo-section,.lucky-applications{position:absolute;left:0;width:1920px}
+.lucky-label{position:absolute;left:357px;top:0;margin:0;font:400 20px/24px Pretendard,sans-serif;white-space:nowrap}
+.lucky-copy{position:absolute;left:817px;top:0;width:920px;font:400 20px/30px Pretendard,sans-serif}
+.lucky-copy h2{margin:0 0 30px;font:600 32px/48px Pretendard,sans-serif;white-space:nowrap}
+.lucky-copy p{margin:0}
+.lucky-overview{top:2275px;height:398px}
+.lucky-overview .lucky-label,.lucky-overview .lucky-copy{top:0}
+.lucky-overview .lucky-copy h2{font-size:32px;line-height:48px}
+.lucky-ydbb{left:50px;top:2673px;width:1820px;height:774px}
+.lucky-campaign{top:3647px;height:365px}
+.lucky-campaign .lucky-copy p+p{margin-top:15px}
+.lucky-about-band{left:50px;top:4012px;width:1820px;height:1036px}
+.lucky-values{top:5248px;height:1012px}
+.lucky-values .lucky-copy{top:0}
+.value-cards{position:absolute;left:50px;top:160px;display:grid;grid-template-columns:593px 594px 593px;gap:20px;width:1820px;height:852px}
+.value-card{position:relative;overflow:hidden;width:100%;height:852px}
+.value-card>video{display:block;width:100%;height:100%;object-fit:contain;background:#161616}
+.value-caption{position:absolute;left:0;right:0;bottom:0;height:220px;padding:78px 50px 0;background:linear-gradient(to bottom,rgb(0 0 0 / 0%) 0%,rgb(0 0 0 / 70%) 100%);color:#fff}
+.value-caption h3{margin:0;font:600 48px/58px 'Clash Grotesk',SUIT,sans-serif}
+.value-caption p{margin:0;font:400 20px/24px Pretendard,sans-serif}
+.lucky-logo-section{top:6460px;height:649px}
+.lucky-logo-section .lucky-label,.lucky-typo-section .lucky-label,.lucky-applications .lucky-label{top:0}
+.lucky-logo-section .lucky-copy,.lucky-typo-section .lucky-copy,.lucky-applications .lucky-copy{top:0}
+.lucky-logo-section>img{left:50px;top:148px;width:1820px;height:501px}
+.lucky-typo-section{top:7309px;height:1023px}
+.lucky-typo-section>img{left:50px;top:148px;width:1820px;height:875px}
+.lucky-applications{top:8532px;height:148px}
+.lucky-album{left:50px;top:8680px;width:1820px;height:1080px}
+.lucky-photocard{left:49px;top:9780px;width:1822px;height:777px}
+.lucky-postcard{left:50px;top:10577px;width:1820px;height:1080px}
+.lucky-instagram{left:970px;top:11677px;width:900px;height:804px}
+.lucky-feed-frame{position:absolute;z-index:3;left:275px;top:11779px;width:450.667px;height:600px;overflow:hidden;background:#f5f5f5}
+.lucky-feed-track{display:flex;width:100%;height:100%;transform:translateX(0)}
+.lucky-feed-track.is-sliding{transition:transform 650ms cubic-bezier(.22,1,.36,1)}
+.lucky-feed-track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;user-select:none}
+.lucky-web{left:50px;top:12501px;width:1819px;height:1024px}
+.lucky-footer{position:absolute;left:0;top:13725px;width:1920px;height:1082px}
+.lucky-footer>img{position:absolute;inset:0;width:1920px;height:1082px;object-fit:contain}
+.lucky-footer-band{position:absolute;left:1px;top:669px;width:1919px;height:413px;padding:315px 50px 0;background:rgb(20 20 20 / 83%);color:#fff;font:400 20px/24px Pretendard,sans-serif}
+.lucky-footer-band>p{position:absolute;left:49px;top:315px;margin:0}
+.lucky-footer-band>p+p{top:339px}
+.lucky-footer-band>div{position:absolute;left:826px;top:315px;display:flex;flex-direction:column;align-items:center}
+.lucky-footer-band>div span+span{margin-top:0}
+.lucky-footer-band{background:linear-gradient(to top,rgb(0 0 0 / 70%) 0%,rgb(0 0 0 / 0%) 100%);font:400 16px/24px Pretendard,sans-serif;letter-spacing:0}
+.lucky-footer-band>p+p{font-size:12px;line-height:24px}
+.lucky-page .lucky-ydbb,.lucky-page .value-card>video{border-radius:10px}
+.value-card{border-radius:0}
+.lucky-logo-toggle{position:absolute;left:50px;top:148px;width:1820px;height:501px;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
+.lucky-logo-toggle:focus-visible{outline:2px solid #3dcbf4;outline-offset:4px}
+.lucky-logo-toggle img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;border-radius:0;transition:opacity 450ms cubic-bezier(.4,0,.2,1)}
+.lucky-logo-one{opacity:1}
+.lucky-logo-two{opacity:0}
+.lucky-logo-toggle.is-logo-two .lucky-logo-one{opacity:0}
+.lucky-logo-toggle.is-logo-two .lucky-logo-two{opacity:1}
+.lucky-top{left:1737px;top:14727px;color:#fff;z-index:3}
+.lucky-top img{filter:brightness(0) invert(1)}
+
+.visual-main,.visual-form,.visual-gallery-one,.visual-face,.visual-posters img,.visual-footer>img{position:absolute;display:block;object-fit:contain;max-width:none}
+.visual-main{left:0;top:995px;width:1920px;height:1080px}
+.visual-section{position:absolute;left:0;width:1920px}
+.visual-form-section{top:2275px;height:290px}
+.visual-label{position:absolute;left:357px;top:0;margin:0;font:400 20px/24px Pretendard,sans-serif;white-space:nowrap}
+.visual-copy{position:absolute;left:817px;top:0;width:920px;font:400 20px/30px Pretendard,sans-serif}
+.visual-copy p{margin:0}
+.visual-form{left:50px;top:2565px;width:1820px;height:537px}
+.visual-posters{position:absolute;left:50px;display:grid;gap:20px}
+.visual-posters img{position:static;max-width:100%;width:100%;height:100%;object-fit:contain}
+.visual-posters-three{top:3122px;width:1820px;height:840px;grid-template-columns:repeat(3,594px)}
+.visual-gallery-one{left:50px;top:3982px;width:1821px;height:1025px}
+.visual-face-section{top:5207px;height:290px}
+.visual-face-section .visual-label{max-width:300px;white-space:normal;line-height:30px}
+.visual-face-section .visual-copy{left:817px;width:900px}
+.visual-face{left:50px;top:5497px;width:1820px;height:1102px}
+.visual-posters-pair{width:1820px;height:1273px;grid-template-columns:900px 900px;column-gap:20px}
+.visual-pair-one{left:50px;top:6619px}
+.visual-caption{position:absolute;left:970px;width:775px;margin:0;font:400 20px/30px Pretendard,sans-serif}
+.visual-caption-one{top:7992px}
+.visual-pair-two{left:50px;top:8152px}
+.visual-caption-two{top:9525px;width:735px}
+.visual-footer{position:absolute;left:0;top:9685px;width:1920px;height:1080px}
+.visual-footer>img{inset:0;width:1920px;height:1080px}
+.visual-footer-copy{position:absolute;inset:0;color:#fff;font:400 16px/24px Pretendard,sans-serif;pointer-events:none}
+.visual-footer-copy p{position:absolute;left:50px;bottom:98px;margin:0}
+.visual-footer-copy p+p{bottom:74px;font-size:12px}
+.visual-top{left:1737px;top:10685px;color:#fff;z-index:3}
+.visual-top img{filter:brightness(0) invert(1)}
+.visual-posters-three img,.visual-pair-one img,.visual-pair-two img{border-radius:10px}
+
+@media(max-width:767px){
+  .lucky-page,.visual-page{transform:scale(var(--showing-scale));transform-origin:top left}
+}

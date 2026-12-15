@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html{background:#fff;scroll-behavior:smooth}
 body{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:#000;font-family:SUIT,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.oreum-page{--grid-margin:50px;--grid-gutter:20px;--grid-columns:12;--grid-column:133.333px;--grid-step:153.333px;--grid-span-6:900px;--grid-start-2:203.333px;--grid-start-7:970px;--grid-start-8:1123.333px;--grid-start-9:1276.667px;--grid-start-11:1583.333px;position:absolute;inset:0 auto auto 0;width:1920px;height:8038px;overflow:hidden;background:#fff;z-index:0;transform:scale(var(--oreum-scale));transform-origin:top left}
+.oreum-page{--grid-margin:50px;--grid-gutter:20px;--grid-columns:12;--grid-column:133.333px;--grid-step:153.333px;--grid-span-6:900px;--grid-start-2:203.333px;--grid-start-7:970px;--grid-start-8:1123.333px;--grid-start-9:1276.667px;--grid-start-11:1583.333px;position:absolute;inset:0 auto auto 0;width:1920px;height:10206px;overflow:hidden;background:#fff;z-index:0;transform:scale(var(--oreum-scale));transform-origin:top left}
 .oreum-bar{position:fixed;inset:0 auto auto 0;width:100vw;height:var(--oreum-bar-height,90px);background:#fff;z-index:2147483647}
 .bar-design{position:absolute;inset:0 auto auto 0;width:1920px;height:90px;transform:scale(var(--oreum-scale));transform-origin:top left}
 .back-link{position:absolute;left:50px;top:30px;width:87px;height:30px;color:var(--oreum-control-color);text-decoration:none;font:400 20px/30px SUIT,sans-serif}
@@ -29,7 +29,12 @@ body{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:#000;font-
 .external-arrow{position:absolute;left:132px;top:9.5px;display:block;max-width:none;filter:var(--oreum-arrow-filter)}
 .hero-mockup{position:absolute;left:0;top:965px;display:block;width:1920px;height:1080px;object-fit:cover;border-radius:0}
 .visual-identity,.character-overview,.character-evolution{position:absolute;left:0;width:1920px}
-.visual-identity{top:2245px;height:2280px}
+.oreum-overview{position:absolute;left:0;top:2245px;width:1920px;height:2234px}
+.oreum-overview h2,.oreum-overview p{position:absolute;left:974px;margin:0;color:#000}
+.oreum-overview h2{top:0;font:700 20px/24px Pretendard,sans-serif}
+.oreum-overview p{top:54px;width:896px;font:400 20px/30px Pretendard,sans-serif}
+.oreum-overview img{position:absolute;left:50px;top:374px;display:block;width:1820px;height:1660px;object-fit:contain}
+.visual-identity{top:4479px;height:2303px}
 .visual-identity h2,.character-overview h2,.character-evolution h2{position:absolute;margin:0;color:#000;font:700 20px/1.2 Pretendard,sans-serif;letter-spacing:0;text-transform:uppercase}
 .visual-identity h2{left:974px;top:0}
 .visual-identity p,.character-overview p,.character-evolution p{position:absolute;margin:0;color:#000;font:400 20px/30px Pretendard,sans-serif;letter-spacing:0}
@@ -38,7 +43,7 @@ body{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:#000;font-
 .visual-one{left:52px;top:374px;width:1817px;height:820px}
 .visual-two{left:52px;top:1214px;width:1817px;height:541px}
 .visual-three{left:50px;top:1775px;width:1820px;height:528px}
-.character-overview{top:4748px;height:1933px}
+.character-overview{top:6982px;height:1933px}
 .character-overview h2{left:970px;top:0}
 .character-overview p{left:970px;top:54px;width:900px}
 .character-text{position:absolute;left:274px;top:259px;display:block;width:381px;height:75px;object-fit:contain;border:0;border-radius:0}
@@ -47,11 +52,11 @@ body{margin:0;min-width:320px;overflow-x:hidden;background:#fff;color:#000;font-
 .character-text{opacity:0;transform:scale(.8);transform-origin:50% 100%;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
 .character-text.is-visible{opacity:1;transform:scale(1);visibility:visible;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.45,.4,1),visibility 0s}
 .character-art:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
-.character-evolution{top:6681px;height:1041px}
+.character-evolution{top:8915px;height:975px}
 .character-evolution h2{left:970px;top:0;text-transform:none}
 .character-evolution p{left:970px;top:54px;width:900px}
 .evolution-art{left:0;top:314px;width:1920px;height:477px}
-.oreum-footer{position:absolute;left:0;top:7722px;width:1920px;height:316px;background:var(--orange);color:#fff}
+.oreum-footer{position:absolute;left:0;top:9890px;width:1920px;height:316px;background:var(--orange);color:#fff}
 .footer-subtitle{position:absolute;left:50px;top:50px;margin:0;font:500 24px/32px Pretendard,sans-serif;letter-spacing:-.48px}
 .footer-logo{position:absolute;left:50px;top:87px;width:244px;height:58px;margin:0;font:700 48px/1 'Syncopate','Clash Grotesk',sans-serif;letter-spacing:-1.92px}
 .copyright{position:absolute;left:50px;top:233px;margin:0;font:400 20px/30px Pretendard,sans-serif;letter-spacing:-.4px}

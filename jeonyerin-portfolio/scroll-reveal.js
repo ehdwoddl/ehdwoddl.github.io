@@ -1,7 +1,7 @@
 (() => {
   const revealTargets = [
     ...document.querySelectorAll(
-      '.showing-page > img, .showing-page > video, .showing-page > section:not(.showing-intro) > *, .showing-page > .dg-footer-title, .showing-page > .cue-footer-copy, ' +
+      '.showing-page > img, .showing-page > video, .showing-page > section:not(.showing-intro) > *, .showing-page > .visual-posters > img, .showing-page > footer > *, .showing-page > .lucky-feed-frame, .showing-page > .dg-footer-title, .showing-page > .cue-footer-copy, ' +
       '.oreum-page > .hero-mockup, .oreum-page > section:not(.oreum-intro):not(.oreum-footer) > :not(.character-text), .oreum-footer > :not(.back-to-top)'
     ),
   ];

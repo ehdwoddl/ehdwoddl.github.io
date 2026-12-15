@@ -15,23 +15,17 @@ const projects = [
     image: './public/assets/CUE SMART KITCHEN.jpg', category: ['UI/UX'], detailUrl: './cue.html',
   },
   {
-    id: 'get-lucky', title: 'GET LUCKY', year: 2026,
+    id: 'get-lucky', title: 'GET LUCKY!', year: 2026,
     description: '유다빈밴드의 싱글 앨범 [GET LUCKY!]를 기반으로 일상 속 작은 행복과 행운을 발견하는 브랜드 캠페인 디자인.',
-    image: './public/assets/GET LUCKY.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
+    image: './public/assets/GET LUCKY.jpg', category: ['WEB'], detailUrl: './get-lucky.html',
   },
   {
-    id: 'the-power-of-real-images', title: 'THE POWER OF REAL IMAGES', year: 2026,
-    description: '디지털 환경 속에서 소비되는 얼굴과 이미지, 자신이 보고 싶은 모습만을 바라보는 현대인의 시선을 실사 이미지와 타이포그래피로 표현한 포스터 디자인',
-    image: './public/assets/THE POWER OF REAL IMAGES.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
-  },
-  {
-    id: 'shape-and-colorful-combination', title: '형태와 컬러풀 배색', year: 2026,
-    description: '형태와 컬러풀 배색의 조형 원리를 탐구하고, 점·선·면의 변화와 다채로운 색채를 활용해 형태의 생성과 확장 과정을 표현한 타이포그래피 디자인',
-    image: './public/assets/형태와 컬러풀 배색.jpg', category: ['WEB'], detailUrl: null, comingSoon: true,
+    id: 'visual-experiment', title: 'VISUAL EXPERIMENT', year: 2026,
+    description: '조형 요소와 이미지, 타이포그래피를 활용해 다양한 시각적 표현 가능성을 탐구한 그래픽 디자인 프로젝트입니다.',
+    image: './public/assets/VISUAL EXPERIMENT.jpg', category: ['WEB'], detailUrl: './visual-experiment.html',
   },
 ];
 
-const contactLinks = { behance: '', resumePdfPath: '' };
 const RETURN_KEY = 'portfolio:return-location';
 const WORK_ANCHOR_KEY = 'portfolio:work-anchor';
 const TRANSITION_MS = 550;
@@ -245,8 +239,45 @@ document.querySelectorAll('[data-scroll]').forEach((control) => {
   });
 });
 
-document.querySelector('[data-contact="behance"]')?.setAttribute('data-ready', String(Boolean(contactLinks.behance)));
-document.querySelector('[data-contact="resumePdf"]')?.setAttribute('data-ready', String(Boolean(contactLinks.resumePdfPath)));
+const copyFeedback = document.querySelector('.contact-copy-feedback');
+let copyFeedbackTimer = 0;
+
+function fallbackCopy(value) {
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand('copy');
+  field.remove();
+  return copied;
+}
+
+document.querySelectorAll('.copy-contact').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const value = button.dataset.copy || '';
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } else {
+        copied = fallbackCopy(value);
+      }
+    } catch {
+      try { copied = fallbackCopy(value); } catch { copied = false; }
+    }
+
+    if (!copyFeedback) return;
+    window.clearTimeout(copyFeedbackTimer);
+    copyFeedback.dataset.state = copied ? 'success' : 'error';
+    copyFeedback.textContent = copied ? '복사되었습니다.' : '복사하지 못했습니다.';
+    copyFeedback.classList.add('is-visible');
+    copyFeedbackTimer = window.setTimeout(() => copyFeedback.classList.remove('is-visible'), 2200);
+  });
+});
 
 function updateDesignScale() {
   const scale = Math.min(1, window.innerWidth / 1920);
